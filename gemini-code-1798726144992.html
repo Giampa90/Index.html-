@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buon 2027! 🎉</title>
+
+    <!-- Anteprima automatica su WhatsApp quando incolli il link -->
+    <meta property="og:title" content="Buon 2027! 🥂">
+    <meta property="og:description" content="Meno stress, più soldi e buoni propositi che dureranno almeno fino al 2 gennaio! Tocca per aprire gli auguri.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0b0f19">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: radial-gradient(circle at center, #1b1f3b 0%, #090a14 100%);
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+        canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .card {
+            position: relative;
+            z-index: 2;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            padding: 40px 26px;
+            background: rgba(20, 24, 48, 0.78);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px dashed rgba(255, 215, 0, 0.55);
+            border-radius: 26px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            animation: popIn 0.8s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+        }
+        .emoji-top {
+            font-size: 3.2rem;
+            margin-bottom: 8px;
+            display: inline-block;
+            animation: wobble 2.5s infinite ease-in-out;
+        }
+        h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(2.3rem, 8vw, 3.2rem);
+            background: linear-gradient(90deg, #ffe066, #ff9f1c, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 14px;
+            line-height: 1.1;
+        }
+        .subtitle {
+            font-size: 1rem;
+            color: #f1f5f9;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .proposito-box {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 22px;
+            font-size: 0.92rem;
+            color: #ffe066;
+            font-weight: 600;
+            min-height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+        }
+        .signature {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            margin-bottom: 28px;
+            font-style: italic;
+        }
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #25D366 0%, #16a34a 100%);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.98rem;
+            padding: 15px 28px;
+            border-radius: 50px;
+            box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);
+        }
+        .hint {
+            margin-top: 16px;
+            font-size: 0.78rem;
+            color: #94a3b8;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.85); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes wobble {
+            0%, 100% { transform: rotate(-6deg); }
+            50% { transform: rotate(6deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="fireworks"></canvas>
+
+    <main class="card">
+        <div class="emoji-top">🥂</div>
+        <h1>Buon 2027!</h1>
+
+        <p class="subtitle">
+            Che il nuovo anno ti porti <strong>soldi</strong>, <strong>ferie pagate</strong>, zero sveglie all'alba e abbastanza pazienza da non mandare a quel paese nessuno almeno fino a febbraio!
+        </p>
+
+        <div class="proposito-box" id="proposito">
+            🔄 Tocca qui per il tuo buon proposito del 2027
+        </div>
+
+        <p class="signature">— Con affetto (e un bicchiere in mano)</p>
+
+        <a 
+            href="https://wa.me/?text=Buon%202027!%20%F0%9F%A5%82%20Meno%20stress%2C%20pi%C3%B9%20soldi%20e%20buoni%20propositi%20che%20dureranno%20almeno%20fino%20al%202%20gennaio!" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="whatsapp-btn"
+        >
+            Gira la sfiga su WhatsApp
+        </a>
+
+        <p class="hint">Tocca lo sfondo per sparare altri fuochi d'artificio 🎆</p>
+    </main>
+
+    <script>
+        const propositi = [
+            "🏋️ Mi iscrivo in palestra (a gennaio... forse del 2028).",
+            "💸 Da domani risparmio. (Offerte online non valgono).",
+            "😴 Vado a dormire presto. (Scrollo solo un altro minuto).",
+            "🥗 Dieta ferrea! Dopo il pandoro, il panettone e la Befana.",
+            "😇 Quest'anno sarò più calmo e zen. (Nel traffico escluso).",
+            "📱 Rispondo subito ai messaggi… o almeno ci provo!"
+        ];
+
+        let idx = 0;
+        const box = document.getElementById('proposito');
+        box.addEventListener('click', () => {
+            box.textContent = propositi[idx];
+            idx = (idx + 1) % propositi.length;
+        });
+
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const particles = [];
+        const colors = ['#ffe066', '#ff6b6b', '#4ecdc4', '#a855f7', '#ff9f1c', '#ffffff'];
+
+        function createFirework(x, y) {
+            const count = 40 + Math.floor(Math.random() * 20);
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 / count) * i;
+                const speed = Math.random() * 3.8 + 1.2;
+                particles.push({
+                    x, y, color,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: Math.random() * 2.5 + 1.2,
+                    alpha: 1,
+                    decay: Math.random() * 0.015 + 0.012
+                });
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(9, 10, 20, 0.22)';
+            ctx.fillRect(0, 0, width, height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.vx *= 0.98;
+                p.vy *= 0.98;
+                p.vy += 0.045;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.alpha -= p.decay;
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+                ctx.restore();
+                if (p.alpha <= 0) particles.splice(i, 1);
+            }
+
+            if (Math.random() < 0.035) {
+                createFirework(Math.random() * width, Math.random() * (height * 0.5));
+            }
+            requestAnimationFrame(animate);
+        }
+
+        setTimeout(() => createFirework(width * 0.25, height * 0.28), 250);
+        setTimeout(() => createFirework(width * 0.75, height * 0.25), 600);
+        animate();
+
+        document.addEventListener('pointerdown', (e) => {
+            if (!e.target.closest('a') && !e.target.closest('.proposito-box')) {
+                createFirework(e.clientX, e.clientY);
+            }
+        });
+    </script>
+</body>
+</html>
